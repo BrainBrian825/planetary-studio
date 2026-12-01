@@ -1,4 +1,9 @@
-Planetary Studio 0.5.4 fixes false planetary motion caused by fixed sensor noise and rectangular local stack seams.
+Planetary Studio 0.5.5 adopts the Planetary Imaging website’s observatory styling.
+
+- Use the system theme, light paper surfaces, or a dark graphite workspace. Both appearances use serif page headings, thin rules, and dark image previews.
+- Capture, Prepare & Stack, Sharpen, Batch Queue, and Camera Support share a dark navigation rail with a distinct selection indicator.
+
+Previous 0.5.4 changes:
 
 - Registration compares smoothed image structure before accepting a phase-correlation proposal and refines translation using intensity correlation. A fixed noise pattern cannot win merely because phase whitening amplified its high-frequency signal. Registration works at bounded resolution and retains coordinates at the original subpixel scale.
 - Local registration applies the requested displacement limit while evaluating candidates. Failed refinement retains the best coarse match; poorly correlated frames are rejected.

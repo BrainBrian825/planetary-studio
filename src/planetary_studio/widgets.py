@@ -3,6 +3,7 @@ from PySide6.QtCore import Qt, QEvent, Signal
 from PySide6.QtGui import QImage, QPixmap, QPainter, QColor, QPen, QPainterPath, QPalette
 from PySide6.QtWidgets import QGraphicsView, QGraphicsScene, QWidget, QGraphicsEllipseItem, QGraphicsItem
 from .imaging import preview_pixels
+from .theme import NIGHT, NIGHT_MUTED
 
 
 class ImageView(QGraphicsView):
@@ -13,11 +14,11 @@ class ImageView(QGraphicsView):
         self.scene = QGraphicsScene(self)
         self.setScene(self.scene)
         self.item = self.scene.addPixmap(QPixmap())
-        self.setBackgroundBrush(self.palette().color(QPalette.Base))
+        self.setBackgroundBrush(QColor(NIGHT))
         self.setDragMode(QGraphicsView.ScrollHandDrag)
         self.setRenderHint(QPainter.SmoothPixmapTransform)
         self.message = self.scene.addText(message)
-        self.message.setDefaultTextColor(self.palette().color(QPalette.PlaceholderText))
+        self.message.setDefaultTextColor(QColor(NIGHT_MUTED))
         self.fit = True
         self.image = None
         self.markers = []
@@ -77,8 +78,8 @@ class ImageView(QGraphicsView):
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "message"):
-            self.setBackgroundBrush(self.palette().color(QPalette.Base))
-            self.message.setDefaultTextColor(self.palette().color(QPalette.PlaceholderText))
+            self.setBackgroundBrush(QColor(NIGHT))
+            self.message.setDefaultTextColor(QColor(NIGHT_MUTED))
             self.viewport().update()
 
     def set_image(self, image, stretch=False):

@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QStackedWidget,
     QListWidget,
     QSplitter,
+    QFrame,
     QGroupBox,
     QLineEdit,
     QProgressBar,
@@ -85,13 +86,17 @@ def page_layout(title, subtitle):
     layout = QVBoxLayout(page)
     layout.setContentsMargins(22, 18, 22, 18)
     heading = QLabel(title)
-    heading.setStyleSheet("font-size: 26px; font-weight: 700;")
+    heading.setObjectName("pageTitle")
     layout.addWidget(heading)
     hint = QLabel(subtitle)
     hint.setWordWrap(True)
     hint.setProperty("secondary", True)
     hint.setStyleSheet("padding-bottom: 8px;")
     layout.addWidget(hint)
+    rule = QFrame()
+    rule.setFrameShape(QFrame.HLine)
+    rule.setFrameShadow(QFrame.Plain)
+    layout.addWidget(rule)
     return page, layout
 
 
@@ -138,8 +143,9 @@ class MainWindow(QMainWindow):
         central = QWidget()
         layout = QHBoxLayout(central)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
         self.nav = QListWidget()
-        self.nav.setFixedWidth(190)
+        self.nav.setObjectName("workspaceNavigation")
         for text in ("Capture", "Prepare & Stack", "Sharpen", "Batch Queue", "Camera Support"):
             self.nav.addItem(text)
         self.pages = QStackedWidget()
@@ -149,19 +155,23 @@ class MainWindow(QMainWindow):
         self.pages.addWidget(self.build_batch())
         self.pages.addWidget(self.build_support())
         sidebar = QWidget()
+        sidebar.setObjectName("navigation")
+        sidebar.setFixedWidth(196)
         side_layout = QVBoxLayout(sidebar)
-        side_layout.setContentsMargins(8, 14, 8, 14)
+        side_layout.setContentsMargins(14, 18, 14, 14)
+        side_layout.setSpacing(10)
         brand = QHBoxLayout()
         brand_icon = QLabel()
         brand_icon.setPixmap(QIcon(str(ICON_PATH)).pixmap(36, 36))
         brand.addWidget(brand_icon)
         brand_name = QLabel("Planetary\nStudio")
-        brand_name.setStyleSheet("font-weight: 600;")
+        brand_name.setObjectName("brandName")
         brand.addWidget(brand_name, 1)
         side_layout.addLayout(brand)
         side_layout.addWidget(self.nav, 1)
         side_layout.addWidget(QLabel("Appearance"))
         self.appearance_combo = QComboBox()
+        self.appearance_combo.setObjectName("appearanceMode")
         self.appearance_combo.setAccessibleName("Appearance")
         for title, value in (("Follow system", "system"), ("Light", "light"), ("Dark", "dark")):
             self.appearance_combo.addItem(title, value)
